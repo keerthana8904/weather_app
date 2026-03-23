@@ -1,0 +1,43 @@
+*{
+    box-sizing: border-box;
+    margin: 0px;
+    padding: 0px;
+    background: #eaa7a7;
+    
+}
+
+#top{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input{
+    padding: 2px;
+
+}
+
+input.focus{
+    border:2px rgb(72, 0, 255) solid;
+    background: #000;
+}
+
+#form{
+    margin: 5%;;
+    display: flex;
+    flex-direction: column;
+     justify-content: center;
+    align-items: center;
+
+}
+
+#search{
+border-radius: 8px;
+padding: 2px;;
+background: #7f4242;
+color: rgb(57, 215, 97);
+}
+
+#search:hover{
+    background:#3d1d1d;
+}
