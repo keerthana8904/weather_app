@@ -5,7 +5,7 @@ button.addEventListener("click", randomFun);
 
 async function randomFun(){
     console.log("clicked");
-     await getWeather();
+     await getWeather(); //async function it eill return a promise so we shd wait
     console.log("completed");
 }
 
