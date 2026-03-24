@@ -5,13 +5,16 @@ button.addEventListener("click", randomFun);
 
 async function randomFun(){
     console.log("clicked");
-     await getWeather(); //async function it eill return a promise so we shd wait
+     await getWeather(); //1. async function it will return a promise so we shd wait
     console.log("completed");
 }
 
 async function getWeather() {
+
+    
     let city = document.getElementById("cityName").value.trim().toUpperCase();
     let result = document.getElementById("result");
+
 
     result.innerHTML = "";
 
@@ -20,6 +23,10 @@ async function getWeather() {
         result.innerHTML = "<p style='color:red;'>Enter a city</p>";
         return;
     }
+    //2. shown loading when fetching is in progress
+     result.innerHTML = `
+            <p style="color:brown;">Loading.....</p>
+        `;
 
     try {
         // Get lat & lon
@@ -38,6 +45,7 @@ async function getWeather() {
         let weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
         let weatherData = await weatherRes.json();
 
+        //showing loading
         let temp = weatherData.current_weather.temperature;
         let wind = weatherData.current_weather.windspeed;
 
